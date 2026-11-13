@@ -29,9 +29,9 @@ Abra `http://localhost:8080`. No modo local, os dados ficam em `data/studyos.jso
 
 Para gerar os pacotes, consulte os READMEs em `Windows/` e `Android/`. As saídas ficam sempre centralizadas em `builds/`, separadas por plataforma.
 
-## Publicar no GitHub
+## Dados locais e privacidade
 
-Este pacote já está pronto para virar um repositório. O arquivo `data/studyos.json` fica fora do Git para não publicar dados pessoais ou foto de perfil. Na primeira abertura, o StudyOS cria automaticamente uma base inicial local; `data/studyos.example.json` serve apenas como referência de estrutura.
+Este repositório é público, mas os dados pessoais do aplicativo permanecem locais. O arquivo `data/studyos.json` fica fora do Git para proteger dados pessoais e fotos de perfil. Na primeira abertura, o StudyOS cria automaticamente uma base inicial local; `data/studyos.example.json` serve apenas como referência de estrutura.
 
 ## Importação de matérias por JSON
 
