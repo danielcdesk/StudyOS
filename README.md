@@ -81,3 +81,7 @@ Também dá para abrir a interface no navegador com o servidor de desenvolviment
 - Interface só em português.
 
 O histórico de versões está em [RELEASES.md](RELEASES.md).
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). Os ícones são do pacote Coolicons, sob CC BY 4.0; veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

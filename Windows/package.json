@@ -5,6 +5,7 @@
   "private": true,
   "description": "StudyOS — aplicativo de estudos para Windows, 100% offline e com dados locais.",
   "author": "Daniel Cirilo de Souza",
+  "license": "MIT",
   "homepage": "https://github.com/danielcdesk/StudyOS",
   "main": "main.cjs",
   "scripts": {
