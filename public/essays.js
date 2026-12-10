@@ -34,8 +34,8 @@ function renderEssaysPage(){
   const competenceAverages=ESSAY_COMPETENCIES.map((_,index)=>essays.length?Math.round(essays.reduce((sum,item)=>sum+(Number(item.competencies[index])||0),0)/essays.length):0),weakestIndex=competenceAverages.indexOf(Math.min(...competenceAverages));
   const axes=new Set(essays.map(item=>item.axis).filter(Boolean)).size;
   return `<section class="essay-lab-hero">
-    <div><span class="essay-eyebrow">LABORATÓRIO DE REDAÇÃO</span><h2>Transforme correção em evolução.</h2><p>Acompanhe sua nota sem perder de vista o que realmente faz ela subir: cada competência.</p></div>
-    <div class="essay-hero-focus"><span>FOCO RECOMENDADO</span><strong>${essays.length?`${ESSAY_COMPETENCIES[weakestIndex].short} · ${ESSAY_COMPETENCIES[weakestIndex].title}`:'Cadastre sua primeira redação'}</strong><small>${essays.length?`Média atual de ${fmt(competenceAverages[weakestIndex])}/200`:'O StudyOS identificará sua prioridade automaticamente.'}</small></div>
+    <div><h2>Notas por competência</h2><p>Registre a nota de C1 a C5 de cada redação para ver qual competência está puxando a média para baixo.</p></div>
+    <div class="essay-hero-focus"><span>FOCO RECOMENDADO</span><strong>${essays.length?`${ESSAY_COMPETENCIES[weakestIndex].short} · ${ESSAY_COMPETENCIES[weakestIndex].title}`:'Cadastre sua primeira redação'}</strong><small>${essays.length?`Média atual de ${fmt(competenceAverages[weakestIndex])}/200`:'A competência mais fraca aparece aqui.'}</small></div>
   </section>
 
   <section class="essay-kpi-grid" aria-label="Resumo das redações">
@@ -62,14 +62,14 @@ function renderEssaysPage(){
     </form>
 
     <aside class="card essay-competence-overview">
-      <div class="card-head"><div><h2>Raio-X das competências</h2><p class="head-copy">Média de todas as suas redações.</p></div><span class="essay-count-badge">${essays.length}</span></div>
+      <div class="card-head"><div><h2>Média por competência</h2><p class="head-copy">Média de todas as suas redações.</p></div><span class="essay-count-badge">${essays.length}</span></div>
       <div class="essay-competence-bars">${ESSAY_COMPETENCIES.map((item,index)=>`<div class="essay-competence-bar ${index===weakestIndex&&essays.length?'is-focus':''}"><div><span><b>${item.short}</b> ${item.title}</span><strong>${fmt(competenceAverages[index])}</strong></div><i><b style="width:${competenceAverages[index]/2}%"></b></i><small>${item.description}</small></div>`).join('')}</div>
-      <div class="essay-competence-tip"><span>✦</span><p>${essays.length?`Comece a próxima revisão pela ${ESSAY_COMPETENCIES[weakestIndex].short}. Ela está ${fmt(Math.max(...competenceAverages)-competenceAverages[weakestIndex])} pontos abaixo da sua melhor competência.`:'Depois do primeiro registro, este painel indicará sua competência prioritária.'}</p></div>
+      <div class="essay-competence-tip"><span>→</span><p>${essays.length?`Comece a próxima revisão pela ${ESSAY_COMPETENCIES[weakestIndex].short}. Ela está ${fmt(Math.max(...competenceAverages)-competenceAverages[weakestIndex])} pontos abaixo da sua melhor competência.`:'Depois do primeiro registro, este painel indicará sua competência prioritária.'}</p></div>
     </aside>
   </section>
 
-  <div class="essay-history-heading"><div><span class="essay-eyebrow">HISTÓRICO</span><h2>Sua evolução, redação por redação</h2></div><span>${essays.length} registro${essays.length===1?'':'s'}</span></div>
-  <section class="essay-history-list">${ordered.length?ordered.slice().reverse().map(item=>renderEssayHistoryItem(item,ordered.indexOf(item),ordered)).join(''):`<div class="card essay-empty"><span>✎</span><h3>Sua jornada começa na primeira redação.</h3><p>Registre a correção acima para visualizar evolução, médias e prioridades.</p></div>`}</section>`;
+  <div class="essay-history-heading"><div><span class="essay-eyebrow">HISTÓRICO</span><h2>Redações registradas</h2></div><span>${essays.length} registro${essays.length===1?'':'s'}</span></div>
+  <section class="essay-history-list">${ordered.length?ordered.slice().reverse().map(item=>renderEssayHistoryItem(item,ordered.indexOf(item),ordered)).join(''):`<div class="card essay-empty"><span>✎</span><h3>Nenhuma redação registrada.</h3><p>Registre a correção acima para visualizar evolução, médias e prioridades.</p></div>`}</section>`;
 }
 
 function updateEssayScorePreview(form){

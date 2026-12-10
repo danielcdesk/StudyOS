@@ -43,11 +43,11 @@ themeToggle.onclick=()=>{
  function themeChoices(){
   const selected=choices.includes(db.settings.visualTheme)?db.settings.visualTheme:'classic';
   const cards=[
-   ['classic','Clássico','Tema atual, com modo claro/escuro e as cinco paletas.'],
-   ['library','Biblioteca','Café, papel e dourado — sempre em modo escuro.'],
-   ['midnight','Meia-noite','Azul profundo e frio, com brilho discreto.']
+   ['classic','Clássico','Tema atual, com modo claro/escuro e seis paletas.'],
+   ['library','Biblioteca','Marrom e dourado, sempre escuro.'],
+   ['midnight','Meia-noite','Azul escuro.']
   ];
-  return `<div class="settings-divider visual-theme-divider"></div><section class="visual-theme-settings" aria-labelledby="visualThemeTitle"><div class="card-head"><div><h2 id="visualThemeTitle">Estilo visual</h2><p class="head-copy">Escolha uma identidade. Suas paletas continuam disponíveis no tema Clássico.</p></div><span class="visual-theme-overline">3 TEMAS</span></div><div class="visual-theme-grid" role="radiogroup" aria-label="Estilo visual do StudyOS">${cards.map(([id,name,description])=>`<button type="button" class="visual-theme-card ${selected===id?'selected':''}" role="radio" aria-checked="${selected===id}" data-visual-theme="${id}"><span class="visual-theme-preview preview-${id}" aria-hidden="true"><i></i><i></i><i></i></span><span class="visual-theme-copy"><strong>${name}</strong><small>${description}</small></span><span class="visual-theme-mark" aria-hidden="true">${selected===id?'✓':''}</span></button>`).join('')}</div><p class="visual-theme-note">Biblioteca e Meia-noite ficam escuros; o botão de luz no topo retorna ao tema Clássico.</p></section>`;
+  return `<div class="settings-divider visual-theme-divider"></div><section class="visual-theme-settings" aria-labelledby="visualThemeTitle"><div class="card-head"><div><h2 id="visualThemeTitle">Estilo visual</h2><p class="head-copy">As paletas continuam disponíveis no tema Clássico.</p></div><span class="visual-theme-overline">3 TEMAS</span></div><div class="visual-theme-grid" role="radiogroup" aria-label="Estilo visual do StudyOS">${cards.map(([id,name,description])=>`<button type="button" class="visual-theme-card ${selected===id?'selected':''}" role="radio" aria-checked="${selected===id}" data-visual-theme="${id}"><span class="visual-theme-preview preview-${id}" aria-hidden="true"><i></i><i></i><i></i></span><span class="visual-theme-copy"><strong>${name}</strong><small>${description}</small></span><span class="visual-theme-mark" aria-hidden="true">${selected===id?'✓':''}</span></button>`).join('')}</div><p class="visual-theme-note">Biblioteca e Meia-noite ficam escuros; o botão de luz no topo retorna ao tema Clássico.</p></section>`;
  }
  const baseSettings=window.settings;
  if(typeof baseSettings==='function')window.settings=function(...args){

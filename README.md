@@ -1,67 +1,83 @@
 # StudyOS
 
-Aplicativo de estudos com questões, provas, redações, aulas, Pomodoro e guia adaptativo.
+Aplicativo para organizar a preparação para ENEM, vestibulares e concursos. Você registra as questões que resolveu, simulados, redações e aulas; o StudyOS mostra onde a sua nota está sendo perdida e monta um plano semanal a partir disso.
 
-## Aplicativos prontos
+Funciona offline, no Windows e no Android. Os dados ficam no seu computador, sem conta e sem servidor.
 
-- **Windows 11:** instalador e versão portátil em `builds/Windows/`.
-- **Android:** APK de teste em `builds/Android/StudyOS-Android.apk`.
+![Visão geral do StudyOS](docs/screenshots/dashboard.png)
 
-Os aplicativos instalados abrem o StudyOS pelo endereço HTTPS oficial. Não precisam de Python, `localhost` nem dos arquivos `.bat`. Conecte-se à internet na primeira abertura; o cache permite reutilizar a última versão carregada quando estiver offline.
+## O que dá para fazer
 
-## Atualizações e dados
+- **Registrar questões** por matéria e assunto, informando acertos, chutes, dúvidas e dificuldade. Além da taxa de acerto, o app calcula um *domínio real*: acertos chutados e duvidosos contam menos, e questões difíceis contam mais.
+- **Caderno de erros** com os assuntos abaixo da sua nota de corte e as revisões atrasadas.
+- **Simulados e provas** com acertos por matéria e comparação com a prova anterior.
+- **Redações** no modelo do ENEM, com nota por competência (C1 a C5) e indicação da competência mais fraca.
+- **Pomodoro** ligado à matéria e ao assunto estudados; o tempo é registrado sozinho ao fim de cada ciclo.
+- **Guia da semana** que escolhe o que estudar primeiro com base em domínio real, quantidade de questões e tempo desde a última prática.
+- **Estrutura de matérias** própria, com vários tipos de prova (ENEM, FUVEST, um concurso específico). Dá para importar a lista de matérias de um edital por JSON ([formato](docs/importacao-de-materias.md)).
+- Tema claro e escuro, seis paletas de cores e exportação/importação de backup em JSON.
 
-Atualizações da interface e correções publicadas no site chegam ao abrir o aplicativo conectado, sem reinstalar o APK ou o programa do Windows. Mudanças no invólucro nativo (por exemplo, permissões ou integração com o sistema) ainda precisam de um novo pacote.
+## Telas
 
-Os dados ficam locais em cada dispositivo e não são sincronizados entre Windows e Android. Para transferi-los, use **Configurações → Dados e backup → Exportar JSON** e importe o arquivo no outro dispositivo.
+| | |
+|---|---|
+| ![Banco de questões: desempenho](docs/screenshots/questions.png) | ![Guia de estudos](docs/screenshots/guide.png) |
+| ![Pomodoro](docs/screenshots/study.png) | ![Redações](docs/screenshots/essays.png) |
 
-O banco antigo do servidor local (`data/studyos.json`) foi preservado, mas os novos apps não o leem diretamente. Para levar esses registros, abra a versão local, exporte um JSON em **Configurações → Dados e backup** e importe-o no novo app.
+![Tema escuro](docs/screenshots/dashboard-dark.png)
 
-## Desenvolvimento local
+<sub>Os dados das imagens são fictícios.</sub>
 
-O servidor Python e os scripts em `Windows/legacy/` foram mantidos somente para desenvolvimento/testes locais; não são usados pelos aplicativos instalados. Para iniciar o servidor manualmente:
+## Instalar
+
+**Windows 10/11:** baixe `StudyOS-Setup-<versão>-x64.exe` na página de [Releases](https://github.com/danielcdesk/StudyOS/releases) e execute. Se preferir não instalar, use `StudyOS-Portable-<versão>-x64.exe`. Se a página ainda não tiver arquivos, gere o instalador [a partir do código](#rodar-a-partir-do-código).
+
+O instalador ainda não tem assinatura digital, então o Windows SmartScreen pode mostrar um aviso na primeira vez. Clique em **Mais informações → Executar assim mesmo**.
+
+**Android:** o APK é gerado a partir deste repositório (veja [Android/README.md](Android/README.md)). Ainda não há versão na Play Store.
+
+## Seus dados
+
+- No Windows, tudo fica em `%APPDATA%\StudyOS\studyos-data.json`. O app guarda a versão anterior em `studyos-data.json.bak` e uma cópia por dia em `backups\` (últimos 14 dias).
+- Desinstalar o StudyOS não apaga os seus dados.
+- Windows e Android não sincronizam entre si. Para levar os dados de um para o outro, use **Configurações → Dados e backup → Exportar JSON** e importe o arquivo no outro aparelho.
+- Nada é enviado para a internet. O app não tem login, análise de uso nem anúncios.
+
+## Rodar a partir do código
+
+Requisitos: Node.js 20 ou mais recente.
 
 ```powershell
-python server.py
+git clone https://github.com/danielcdesk/StudyOS.git
+cd StudyOS\Windows
+npm install
+npm start          # abre o app em modo de desenvolvimento
+npm run dist       # gera instalador e versão portátil em builds\Windows
 ```
 
-Abra `http://localhost:8080`. No modo local, os dados ficam em `data/studyos.json` e uma cópia é mantida no navegador.
+Para rodar todas as verificações (sintaxe, auditoria da interface e testes do armazenamento):
 
-Para gerar os pacotes, consulte os READMEs em `Windows/` e `Android/`. As saídas ficam sempre centralizadas em `builds/`, separadas por plataforma.
-
-## Dados locais e privacidade
-
-Este repositório é público, mas os dados pessoais do aplicativo permanecem locais. O arquivo `data/studyos.json` fica fora do Git para proteger dados pessoais e fotos de perfil. Na primeira abertura, o StudyOS cria automaticamente uma base inicial local; `data/studyos.example.json` serve apenas como referência de estrutura.
-
-## Importação de matérias por JSON
-
-Em **Configurações → Estrutura de matérias**, o StudyOS aceita o arquivo gerado por um analisador de edital. O formato recomendado para integração é:
-
-```json
-{
-  "versao": "1.0",
-  "categorias": [
-    {
-      "nome": "Conhecimentos Básicos",
-      "materias": [
-        {
-          "nome": "Língua Portuguesa",
-          "assuntos": ["Interpretação de textos", "Gramática"]
-        }
-      ]
-    }
-  ]
-}
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\test.ps1
 ```
 
-Também são aceitos os nomes em inglês (`categories`, `subjects`, `topics`), uma lista plana de `materias` com o campo `categoria` e o formato nativo do StudyOS (`knowledgeAreas` e `subjects`). Nomes repetidos são unidos sem diferenciar maiúsculas, acentos ou espaços extras. Antes de importar, o usuário escolhe a prova de destino. Se ela já tiver matérias próprias, o StudyOS pede confirmação e substitui somente a estrutura vinculada àquela prova; matérias de outras provas, conteúdos comuns e históricos de questões, provas, aulas e redações são preservados. Antes da troca, o StudyOS mantém uma cópia local da estrutura anterior e de seus vínculos.
+Também dá para abrir a interface no navegador com o servidor de desenvolvimento em Python (`python server.py` e depois `http://localhost:8080`). Ele existe só para testes; os aplicativos não usam.
 
-O contrato formal para validação no site que analisa o edital está em `public/studyos-taxonomy.schema.json`. Campos extras são permitidos, portanto o analisador pode manter metadados próprios sem impedir a importação.
+### Organização do repositório
 
-Na mesma tela, as setas de cada matéria alteram sua posição dentro da categoria. A ação **Mover** transfere a matéria e todos os seus assuntos para outra categoria, preservando os registros históricos vinculados.
+| Pasta | Conteúdo |
+|---|---|
+| `public/` | A interface (HTML, CSS e JavaScript, sem framework). É a mesma no Windows e no Android. |
+| `Windows/` | App desktop em Electron: janela, armazenamento em arquivo e empacotamento. |
+| `Android/` | Projeto Capacitor que gera o APK. |
+| `tests/` | Auditoria de renderização de todas as telas, inclusive com dados vazios, malformados e maliciosos. |
+| `tools/` | Scripts de build e de teste. |
 
-O botão **Provas** de cada matéria e o ícone de prova de cada assunto permitem vinculá-los a um ou mais tipos de prova cadastrados pelo usuário. Sem vínculos, o conteúdo fica disponível para todas as provas. No cadastro de provas e simulados, a lista de matérias respeita automaticamente o tipo selecionado.
+## Limitações conhecidas
 
-A estrutura também possui uma navegação por prova. **Todas as provas** exibe a árvore completa; cada prova cadastrada abre sua própria visão com apenas as matérias gerais ou vinculadas a ela, ainda separadas pelas categorias principais. A última visão escolhida é lembrada neste computador.
+- Sem sincronização entre aparelhos.
+- O instalador do Windows não é assinado digitalmente.
+- Atualizações exigem baixar e instalar a nova versão.
+- Interface só em português.
 
-Para encerrar o servidor de desenvolvimento local, pressione `Ctrl+C` no terminal onde ele foi iniciado.
+O histórico de versões está em [RELEASES.md](RELEASES.md).

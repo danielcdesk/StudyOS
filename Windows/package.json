@@ -1,21 +1,38 @@
 {
   "name": "studyos-windows",
-  "version": "1.0.0",
+  "productName": "StudyOS",
+  "version": "1.1.0",
   "private": true,
-  "description": "StudyOS para Windows, com atualização web automática.",
+  "description": "StudyOS — aplicativo de estudos para Windows, 100% offline e com dados locais.",
+  "author": "Daniel Cirilo de Souza",
+  "homepage": "https://github.com/danielcdesk/StudyOS",
   "main": "main.cjs",
   "scripts": {
+    "copy-web": "node scripts/copy-web.cjs",
+    "prestart": "node node_modules/electron/install.js",
     "start": "electron .",
+    "test": "node --test tests/storage.test.cjs",
+    "predist": "npm run copy-web",
     "dist": "electron-builder --win nsis portable --x64"
   },
   "build": {
     "appId": "com.studyos.desktop",
     "productName": "StudyOS",
+    "copyright": "Copyright © 2026 Daniel Cirilo de Souza",
     "directories": { "output": "../builds/Windows" },
-    "files": ["main.cjs", "package.json"],
+    "files": ["main.cjs", "preload.cjs", "storage.cjs", "package.json", "web/**/*"],
     "icon": "../assets/branding/studyos-icon.png",
     "win": { "target": ["nsis", "portable"], "icon": "../assets/branding/studyos-icon.png" },
-    "nsis": { "artifactName": "StudyOS-Setup-${version}-${arch}.${ext}", "oneClick": true, "perMachine": false, "allowToChangeInstallationDirectory": false },
+    "nsis": {
+      "artifactName": "StudyOS-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "StudyOS",
+      "deleteAppDataOnUninstall": false
+    },
     "portable": { "artifactName": "StudyOS-Portable-${version}-${arch}.${ext}" }
   },
   "devDependencies": {
