@@ -1,0 +1,52 @@
+/* Importação do edital em PDF e revisão das matérias encontradas. */
+.edital-card>h3{margin:0 0 4px;font-size:16px}
+.edital-card>p:not(.edital-message){margin:0 0 16px;color:var(--product-text-soft);font-size:13px;line-height:1.5}
+.edital-drop{position:relative;display:grid;gap:4px;padding:24px;border:1px dashed var(--product-border-strong);border-radius:8px;text-align:center;cursor:pointer}
+.edital-drop:hover,.edital-drop.dragging,.edital-drop:focus-within{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 5%,transparent)}
+.edital-drop:focus-within{outline:2px solid var(--purple);outline-offset:2px}
+.edital-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.edital-drop strong{font-size:14px}
+.edital-drop small,.edital-reading small,.edital-file small,.edital-check small{color:var(--product-text-soft);font-size:12px;line-height:1.5}
+.edital-message{margin:12px 0 0;padding:10px 12px;border-radius:7px;background:color-mix(in srgb,var(--product-warning) 12%,var(--product-surface));color:var(--product-text);font-size:13px;line-height:1.5}
+.edital-message[hidden],.edital-field[hidden]{display:none}
+.edital-paste,.taxonomy-json{margin-top:14px;font-size:13px}
+.taxonomy-json{margin:0 0 22px}
+.taxonomy-json>.taxonomy-import-card{margin-top:12px}
+.edital-paste>summary,.taxonomy-json>summary{width:max-content;max-width:100%;color:var(--product-text-soft);cursor:pointer}
+.edital-paste>summary:hover,.taxonomy-json>summary:hover{color:var(--product-text)}
+.edital-paste label{display:block;margin:12px 0 6px;font-weight:600}
+.edital-paste button{margin-top:10px}
+.edital-card textarea,.edital-card .edital-field input,.edital-subject-edit input{box-sizing:border-box;width:100%;padding:9px 11px;border:1px solid var(--product-border-strong);border-radius:7px;background:var(--product-surface);color:var(--product-text);font:500 13px/1.55 Manrope,sans-serif}
+.edital-card textarea{resize:vertical}
+.edital-reading{display:grid;gap:10px;padding:18px;border:1px solid var(--product-border);border-radius:8px}
+.edital-reading strong{overflow-wrap:anywhere;font-size:14px}
+.edital-reading progress{width:100%;height:6px;accent-color:var(--purple)}
+.edital-reading>div{display:flex;align-items:center;justify-content:space-between}
+.edital-file{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--product-border)}
+.edital-file>div{display:grid;gap:2px;min-width:0}
+.edital-file strong{overflow-wrap:anywhere;font-size:14px}
+.edital-file button{flex:none}
+.edital-field{display:grid;gap:6px;min-width:0;margin-top:14px}
+.edital-field label,.edital-subject-edit label{font-size:12px;font-weight:600;color:var(--product-text-soft)}
+.edital-field select{width:100%;min-height:40px;padding:0 34px 0 11px;border:1px solid var(--product-border-strong);border-radius:7px;background:var(--product-surface);color:var(--product-text);font:500 13px Manrope,sans-serif}
+.edital-check{display:flex;align-items:flex-start;gap:9px;margin-top:16px;font-size:13px;cursor:pointer}
+.edital-check span{display:grid;gap:1px}
+.edital-card input[type=checkbox]{flex:none;width:16px;height:16px;margin:1px 0 0;accent-color:var(--purple)}
+.edital-review{margin-top:16px}
+.edital-review h4{margin:18px 0 6px;font-size:13px}
+.edital-subject{border-top:1px solid var(--product-border)}
+.edital-subject:last-child{border-bottom:1px solid var(--product-border)}
+.edital-subject>summary{display:grid;grid-template-columns:16px minmax(0,1fr) auto 10px;align-items:center;gap:11px;padding:11px 4px;list-style:none;cursor:pointer}
+.edital-subject>summary::-webkit-details-marker{display:none}
+.edital-subject>summary::after{content:"";width:6px;height:6px;border:solid var(--product-text-soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.edital-subject[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.edital-subject>summary:hover{background:var(--product-surface-muted)}
+.edital-subject summary b{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.edital-subject summary small{color:var(--product-text-soft);font-size:12px;white-space:nowrap}
+.edital-subject.off summary b{color:var(--product-text-soft);font-weight:500;text-decoration:line-through}
+.edital-subject-edit{display:grid;gap:6px;padding:4px 4px 16px 31px}
+.edital-subject-edit textarea{margin-bottom:0}
+.edital-finish{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:8px}
+.edital-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:18px}
+.edital-actions>span{margin-right:auto;font-size:13px;font-weight:600}
+@media(max-width:620px){.edital-finish{grid-template-columns:1fr}.edital-actions{flex-wrap:wrap}.edital-actions>span{width:100%}.edital-actions button{flex:1}.edital-subject>summary{gap:9px}.edital-subject-edit{padding-left:4px}.edital-file{align-items:flex-start}}

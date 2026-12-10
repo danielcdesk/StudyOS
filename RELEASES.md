@@ -1,5 +1,12 @@
 # Releases do StudyOS
 
+## v1.2.0 — Matérias direto do edital
+
+- **Importar do edital**: escolha o PDF e o StudyOS encontra as matérias e os assuntos do seu cargo, sem internet. A lista pode ser revisada e editada antes de salvar em uma prova nova ou existente.
+- Também aceita o trecho do conteúdo programático colado como texto, e exporta o resultado em JSON.
+- Conferido com nove editais de Cebraspe, FGV, FCC, Vunesp, Cesgranrio e Idecan. PDFs escaneados não são lidos.
+- A importação por JSON continua disponível, recolhida logo abaixo, e passou a aceitar assuntos de até 180 caracteres (antes eram cortados em 120).
+
 ## v1.1.0 — App independente e offline
 
 ### Mudanças
