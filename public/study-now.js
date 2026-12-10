@@ -21,12 +21,12 @@ function studyRecentSessions(){
 }
 
 function renderStudyNow(){
-  if(!db.subjects.length)return `<section class="card empty setup-empty study-setup-empty"><span class="study-setup-icon">◷</span><h2>Prepare seu ambiente de foco</h2><p>Cadastre pelo menos uma matéria e seus assuntos para o Pomodoro registrar cada sessão no lugar certo.</p><button class="primary" data-page="settings">Configurar matérias</button></section><section class="card study-history-card"><div class="card-head"><div><h2>Histórico de sessões</h2><p class="head-copy">Seus ciclos concluídos aparecerão aqui.</p></div></div>${studyRecentSessions()}</section>`;
+  if(!db.subjects.length)return `<section class="card empty setup-empty study-setup-empty"><span class="study-setup-icon">◷</span><h2>Nenhuma matéria cadastrada</h2><p>Cadastre pelo menos uma matéria e seus assuntos para o Pomodoro registrar cada sessão no lugar certo.</p><button class="primary" data-page="settings">Configurar matérias</button></section><section class="card study-history-card"><div class="card-head"><div><h2>Histórico de sessões</h2><p class="head-copy">Seus ciclos concluídos aparecerão aqui.</p></div></div>${studyRecentSessions()}</section>`;
   const saved=db.subjects.find(item=>item.id===pomo.subject),selectedSubject=saved||db.subjects[0],selectedArea=db.knowledgeAreas.find(item=>item.id===selectedSubject.areaId)||db.knowledgeAreas[0],areaId=selectedArea?.id,areaSubjects=subjectsFor(areaId),subjectId=areaSubjects.some(item=>item.id===selectedSubject.id)?selectedSubject.id:areaSubjects[0]?.id||db.subjects[0].id,currentSubject=subject(subjectId),topic=currentSubject.topics.includes(pomo.topic)?pomo.topic:currentSubject.topics[0]||'';
   const todayKey=localDateValue(),todaySessions=db.studySessions.filter(item=>item.date===todayKey),todayMinutes=todaySessions.reduce((sum,item)=>sum+(Number(item.minutes)||0),0),weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);const weekKey=localDateValue(weekStart),weekSessions=db.studySessions.filter(item=>item.date>=weekKey&&item.date<=todayKey),weekMinutes=weekSessions.reduce((sum,item)=>sum+(Number(item.minutes)||0),0),dayStats=studyDayStats(),average=db.studySessions.length?Math.round(db.studySessions.reduce((sum,item)=>sum+(Number(item.minutes)||0),0)/db.studySessions.length):0,dailyTarget=Math.max(1,(Number(pomo.focusMinutes)||db.settings.studyMinutes)*3),dailyProgress=Math.min(100,Math.round(todayMinutes/dailyTarget*100));
   const mode=timerMode==='break'?'break':'focus';
   return `<section class="study-now-hero">
-    <div><span class="study-overline">CENTRAL DE FOCO</span><h2>Uma coisa por vez. Até terminar.</h2><p>Defina o conteúdo, inicie o ciclo e deixe o StudyOS cuidar do tempo e do registro.</p></div>
+    <div><h2>Sessão de estudo</h2><p>Escolha a matéria e o assunto e inicie o Pomodoro. O tempo é registrado no fim de cada ciclo.</p></div>
     <div class="study-today-progress"><div><span>FOCO DE HOJE</span><strong>${fmt(todayMinutes)} <small>min</small></strong></div><div class="study-today-track"><i style="width:${dailyProgress}%"></i></div><small>${fmt(todaySessions.length)} ciclo${todaySessions.length===1?'':'s'} concluído${todaySessions.length===1?'':'s'} · referência de ${fmt(dailyTarget)} min</small></div>
   </section>
 
@@ -35,7 +35,7 @@ function renderStudyNow(){
       <div class="study-timer-head"><span class="study-mode-badge" id="timerLabel">${mode==='focus'?'FOCO':'INTERVALO'}</span><span class="study-running-state ${pomo.running?'is-running':''}" id="studyRunningState"><i></i>${pomo.running?'Em andamento':'Pronto para começar'}</span></div>
       <div class="study-timer-stage">
         <div class="timer-ring" id="timerRing" style="--timer:100%"><div class="timer-time"><span id="timerText">${studyClockText()}</span><small id="studyTimerUnit">MINUTOS RESTANTES</small></div></div>
-        <div class="study-mode-message"><h2 id="studyModeTitle">${mode==='focus'?'Hora de avançar':'Respire um pouco'}</h2><p id="studyModeHint">${mode==='focus'?'Mantenha apenas o material desta sessão aberto.':'Levante, beba água e descanse os olhos.'}</p></div>
+        <div class="study-mode-message"><h2 id="studyModeTitle">${mode==='focus'?'Tempo de foco':'Intervalo'}</h2><p id="studyModeHint">${mode==='focus'?'Feche o que não for usar nesta sessão.':'Levante, beba água e descanse os olhos.'}</p></div>
         <div class="study-current-content"><span style="--subject-color:${escapeHtml(currentSubject.color)}"></span><div><small>ESTUDANDO AGORA</small><strong id="studyCurrentSubject">${escapeHtml(currentSubject.name)}</strong><p id="studyCurrentTopic">${escapeHtml(topic||'Estudo geral')}</p></div></div>
         <div class="timer-controls"><button class="secondary" id="resetTimer" type="button">↺ Reiniciar</button><button class="primary" id="toggleTimer" type="button">${pomo.running?'Ⅱ Pausar':'▶ Começar'}</button></div>
       </div>
@@ -43,7 +43,7 @@ function renderStudyNow(){
     </article>
 
     <aside class="card study-session-settings">
-      <div class="card-head"><div><h2>Preparar sessão</h2><p class="head-copy">Escolha exatamente o que será estudado.</p></div><span class="study-settings-icon">⌁</span></div>
+      <div class="card-head"><div><h2>Preparar sessão</h2><p class="head-copy">Matéria, assunto e duração.</p></div><span class="study-settings-icon">${svg('settings')}</span></div>
       <div class="field"><label>CATEGORIA PRINCIPAL</label><select id="timerArea">${studyAreaOptions(areaId)}</select></div>
       <div class="field"><label>MATÉRIA</label><select id="timerSubject">${options(subjectId,areaId)}</select></div>
       <div class="field"><label>ASSUNTO</label><select id="timerTopic">${studyTopicOptions(subjectId,topic)}</select></div>
@@ -63,7 +63,7 @@ const studyBaseUpdateTimer=updateTimer;
 updateTimer=function(){
   studyBaseUpdateTimer();const root=document.querySelector('.study-focus-card');if(!root)return;const isBreak=timerMode==='break';root.dataset.timerMode=isBreak?'break':'focus';
   const title=document.querySelector('#studyModeTitle'),hint=document.querySelector('#studyModeHint'),state=document.querySelector('#studyRunningState');
-  if(title)title.textContent=isBreak?'Respire um pouco':'Hora de avançar';if(hint)hint.textContent=isBreak?'Levante, beba água e descanse os olhos.':'Mantenha apenas o material desta sessão aberto.';
+  if(title)title.textContent=isBreak?'Intervalo':'Tempo de foco';if(hint)hint.textContent=isBreak?'Levante, beba água e descanse os olhos.':'Feche o que não for usar nesta sessão.';
   if(state){state.innerHTML=`<i></i>${pomo.running?'Em andamento':'Pronto para começar'}`;state.classList.toggle('is-running',pomo.running)}
   const stages=root.querySelectorAll('.study-cycle-line span');stages.forEach((stage,index)=>stage.classList.toggle('active',isBreak?index===1:index===0));
 };

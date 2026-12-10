@@ -15,7 +15,7 @@ DATA_LOCK = threading.RLock()
 MAX_BODY = 10 * 1024 * 1024
 
 DEFAULT = {
-    "settings": {"userName":"Estudante","profilePhoto":"","palette":"violet","achievementsNotifications":True,"cutoff":70,"annualGoal":10000,"exam":"ENEM","examTypes":["ENEM","Concurso","Vestibular"],"studyMinutes":50,"breakMinutes":10,"theme":"light"},
+    "settings": {"userName":"Estudante","profilePhoto":"","palette":"teal","achievementsNotifications":True,"cutoff":70,"annualGoal":10000,"exam":"ENEM","examTypes":["ENEM","Concurso","Vestibular"],"studyMinutes":50,"breakMinutes":10,"theme":"light"},
     "achievementsUnlocked": [],
     "knowledgeAreas": [
         {"id":"basicos","name":"Conhecimentos Básicos"},

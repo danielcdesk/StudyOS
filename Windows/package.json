@@ -9,6 +9,7 @@
   "main": "main.cjs",
   "scripts": {
     "copy-web": "node scripts/copy-web.cjs",
+    "prestart": "node node_modules/electron/install.js",
     "start": "electron .",
     "test": "node --test tests/storage.test.cjs",
     "predist": "npm run copy-web",

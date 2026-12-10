@@ -28,6 +28,9 @@ const CSP = [
   "frame-ancestors 'none'"
 ].join('; ');
 
+// Campos de data e textos nativos do Chromium em português, qualquer que seja o idioma do Windows.
+app.commandLine.appendSwitch('lang', 'pt-BR');
+
 protocol.registerSchemesAsPrivileged([
   { scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }
 ]);

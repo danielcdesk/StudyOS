@@ -1,0 +1,111 @@
+/* Camada visual final: superfícies lisas, um único acento, títulos sóbrios.
+   Carregada por último em index.html. Não altera a estrutura dos gráficos, só as cores. */
+
+:root{
+  --product-canvas:#f1f3f4;
+  --product-canvas-top:#f1f3f4;
+  --product-border:#e1e5e8;
+  --product-radius-xs:6px;
+  --product-radius-sm:7px;
+  --product-radius:9px;
+  --product-radius-lg:10px;
+  --product-shadow-xs:0 1px 2px rgba(20,28,36,.05);
+  --product-shadow-sm:0 1px 3px rgba(20,28,36,.07);
+  --product-shadow-md:0 6px 18px rgba(20,28,36,.09);
+  --series-apparent:#aab2bb;
+}
+.dark{
+  --product-canvas:#141719;
+  --product-canvas-top:#141719;
+  --product-surface:#1c2023;
+  --product-surface-raised:#20252a;
+  --product-border:#2c3237;
+  --series-apparent:#5f6a74;
+}
+
+/* Fundo e superfícies sem degradê, brilho ou marca d'água */
+html,body{background:var(--product-canvas)!important}
+body:before,body:after{display:none!important}
+.card:before,.card:after,.surface-card:before,
+.essay-lab-hero:after,.guide-hero:after,.study-now-hero:after,.overview-command:after,.overview-command:before{display:none!important}
+.card,.overview-command,.study-now-hero,.essay-lab-hero,.guide-hero,.achievement-settings-hero,.taxonomy-import-card,.qb-page-head{
+  background:var(--product-surface)!important;
+  background-image:none!important;
+  box-shadow:var(--product-shadow-xs)!important;
+  border:1px solid var(--product-border)!important;
+  border-radius:var(--product-radius)!important;
+}
+.qb-page-head{padding:16px 18px!important}
+body.motion-enabled .card:hover{transform:none!important;box-shadow:var(--product-shadow-xs)!important}
+
+/* Barra lateral lisa */
+.sidebar{background:var(--product-surface)!important;background-image:none!important;border-right:1px solid var(--product-border)!important;box-shadow:none!important}
+.brandmark{background:var(--purple)!important;background-image:none!important;box-shadow:none!important}
+nav button.active{background:color-mix(in srgb,var(--purple) 10%,var(--product-surface))!important;background-image:none!important;box-shadow:none!important;color:var(--purple)!important}
+
+/* Botões: cor sólida */
+button.primary,.primary{background:var(--purple)!important;background-image:none!important;box-shadow:none!important;border-color:var(--purple)!important}
+button.primary:hover,.primary:hover{background:color-mix(in srgb,var(--purple) 88%,#000)!important}
+
+/* Títulos: tamanho de aplicativo, sem tracking negativo de landing page */
+#pageTitle{font-size:22px!important;letter-spacing:-.01em!important}
+#pageSubtitle:empty{display:none!important}
+.overview-command h2,.study-now-hero h2,.essay-lab-hero h2,.guide-hero h2,.qb-page-head h2,.achievement-settings-hero h2{
+  font-size:18px!important;line-height:1.3!important;letter-spacing:-.005em!important;margin:4px 0!important
+}
+.overview-section-head h2{font-size:15px!important;letter-spacing:0!important}
+
+/* Títulos de card: caixa normal, mesmo tamanho em todas as telas */
+#app .card-head h2,#app .card-head h3{font-size:14px!important;font-weight:650!important;letter-spacing:0!important;color:var(--product-text)!important}
+
+/* Gráficos: série "aparente" em cinza neutro, "real" mantém o verde de acerto */
+.line-apparent,.qb-chart-line.apparent{stroke:var(--series-apparent)!important;opacity:1!important}
+.legend-real{background:var(--success)!important}
+.legend-apparent,.qb-chart-legend i.apparent{background:var(--series-apparent)!important}
+.bar{background:var(--series-apparent)!important;box-shadow:none!important}
+.dark .bar{background:var(--series-apparent)!important}
+.bar.real,.dark .bar.real{background:var(--success)!important}
+.exam-result-bars i b:not(.real){background:var(--series-apparent)!important;background-image:none!important}
+.line-real,.timer-ring{filter:none!important}
+.study-focus-card .timer-ring,.study-focus-card #toggleTimer,.guide-week-progress,.guide-week-progress>div{box-shadow:none!important}
+.study-focus-card #toggleTimer{background:var(--timer-color)!important}
+.evolution-chart{background:none!important}
+.essay-competence-bar>i b,.workspace-progress>i b,.study-today-track i,.overview-kpi-track i,.overview-day-column i.active,.progress i{background:var(--purple)!important}
+.essay-competence-bar.is-focus>i b{background:var(--product-warning)!important}
+
+/* Quem desliga as animações precisa ver as linhas já desenhadas */
+@media(prefers-reduced-motion:reduce){.qb-chart-line{stroke-dashoffset:0!important}.qb-chart-point{opacity:1!important}}
+body.motion-disabled .qb-chart-line{stroke-dashoffset:0!important}
+
+/* Enfeites que não informam nada */
+.essay-kpi:after,.essay-kpi:before{display:none!important}
+.essay-kpi:hover{transform:none!important}
+#app nav button.active:before{display:none!important}
+.qb-section-heading .qb-eyebrow{display:none!important}
+.essay-history-date,.essay-history-date *,.study-history-item *{text-transform:none!important}
+
+/* Ajustes de encaixe */
+[hidden]{display:none!important}
+.evolution-chart svg{height:auto!important;min-width:0!important}
+.study-week-card{align-self:start}
+.qb-toolbar .question-search input{padding-left:38px!important}
+.avatar,.profile-preview{background:color-mix(in srgb,var(--purple) 12%,var(--product-surface))!important}
+#app .field select{
+  appearance:none;-webkit-appearance:none;padding-right:34px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237c8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:12px!important
+}
+
+/* A paleta é definida no body; recalcular aqui faz os tons suaves acompanharem a cor escolhida */
+body{--soft:color-mix(in srgb,var(--purple) 7%,var(--product-surface));--soft-strong:color-mix(in srgb,var(--purple) 13%,var(--product-surface))}
+.dark{--product-surface-muted:#23282c;--ds-surface-2:#23282c}
+.dark .brandmark{color:#fff!important}
+.study-focus-card{background:var(--product-surface)!important}
+.evolution-chart{height:auto!important;padding-bottom:20px}
+.taxonomy-import-actions button{padding-inline:14px!important}
+@media(min-width:1121px){.taxonomy-import-actions{grid-template-columns:minmax(150px,190px) minmax(200px,1fr) max-content max-content!important}}
+.dark .brandmark{background:var(--purple)!important}
+@media(max-width:760px){.overview-evolution .evolution-chart{min-height:0!important}}
+.dark .tree-area,.dark .exam-subject-row{background:var(--product-surface)!important}
+.dark .area-row{background:var(--product-surface-muted)!important}
+.dark .topic-row{color:var(--product-text-soft)!important}

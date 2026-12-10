@@ -161,7 +161,7 @@ assert.ok(!Object.values(pages).join('').includes('Matéria removida'),'rótulo 
 const beforeArchivedPriority=evaluate('JSON.stringify(db)');
 vm.runInContext(`db=normalizeClientState({settings:{cutoff:70},knowledgeAreas:[{id:'a',name:'Estrutura atual'}],subjects:[{id:'current',areaId:'a',name:'Matéria atual',topics:['Tema novo']}],questionSessions:[{id:1,subject:'old',subjectName:'Matéria antiga',topic:'Tema antigo',date:'2026-08-01',total:20,correct:5,difficulty:'medio'}],lessons:[],exams:[],essays:[],studySessions:[]})`,context);
 const archivedPriorityDashboard=evaluate('dashboard()');
-assert.ok(archivedPriorityDashboard.includes('Comece a medir sua estrutura atual.'),'painel não orienta o primeiro registro da estrutura atual');
+assert.ok(archivedPriorityDashboard.includes('Nenhuma questão nas matérias atuais'),'painel não orienta o primeiro registro da estrutura atual');
 assert.ok(archivedPriorityDashboard.includes('A estrutura atual ainda não tem resultados.'),'estado sem evidência atual não aparece');
 assert.ok(!archivedPriorityDashboard.includes('Matéria antiga'),'matéria arquivada ainda interfere na próxima prioridade');
 vm.runInContext(`db=normalizeClientState(${beforeArchivedPriority})`,context);
