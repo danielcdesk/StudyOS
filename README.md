@@ -7,11 +7,13 @@ Aplicativo de estudos com questões, provas, redações, aulas, Pomodoro e guia 
 - **Windows 11:** instalador e versão portátil em `builds/Windows/`.
 - **Android:** APK de teste em `builds/Android/StudyOS-Android.apk`.
 
-Os aplicativos instalados abrem o StudyOS pelo endereço HTTPS oficial. Não precisam de Python, `localhost` nem dos arquivos `.bat`. Conecte-se à internet na primeira abertura; o cache permite reutilizar a última versão carregada quando estiver offline.
+Os aplicativos são **100% offline**: a interface inteira (`public/`) vai embutida no instalador e no APK. Não dependem de site externo, internet, Python, `localhost` nem dos arquivos `.bat`.
 
 ## Atualizações e dados
 
-Atualizações da interface e correções publicadas no site chegam ao abrir o aplicativo conectado, sem reinstalar o APK ou o programa do Windows. Mudanças no invólucro nativo (por exemplo, permissões ou integração com o sistema) ainda precisam de um novo pacote.
+Novas versões da interface chegam ao instalar um novo pacote (`StudyOS-Setup-*.exe` ou APK). Os dados do usuário são preservados durante a atualização.
+
+No Windows, os dados ficam em `%APPDATA%\StudyOS\studyos-data.json`. Cada gravação é atômica (arquivo temporário + renomeação), a versão anterior fica em `studyos-data.json.bak` e uma cópia diária é mantida em `%APPDATA%\StudyOS\backups\` (últimos 14 dias). Desinstalar o app não apaga esses dados.
 
 Os dados ficam locais em cada dispositivo e não são sincronizados entre Windows e Android. Para transferi-los, use **Configurações → Dados e backup → Exportar JSON** e importe o arquivo no outro dispositivo.
 

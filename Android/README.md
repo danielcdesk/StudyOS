@@ -1,8 +1,8 @@
 # StudyOS para Android
 
-Este projeto gera `../builds/Android/StudyOS-Android.apk`. O APK abre o StudyOS no endereço HTTPS oficial, sem depender de `localhost`, do Python ou de `iniciar.bat`. Instale o APK uma vez; atualizações da interface e correções publicadas no site chegam quando o app abre conectado. Depois da primeira abertura, o cache do StudyOS permite continuar usando a versão já baixada offline. Os dados continuam locais neste Android e não são sincronizados automaticamente com o Windows.
+Este projeto gera `../builds/Android/StudyOS-Android.apk`. A interface de `../public` vai embutida no APK (`webDir`), então o app funciona offline e não depende de site externo, `localhost`, Python ou `iniciar.bat`. Os dados continuam locais neste Android e não são sincronizados automaticamente com o Windows.
 
-O invólucro Android não se atualiza por conta própria. Mudanças no invólucro nativo exigem uma nova instalação assinada com a mesma chave. As atualizações normais do StudyOS são da interface web e não exigem reinstalar o APK. O APK gerado pelo fluxo abaixo usa a chave de depuração do Android e é para instalação pessoal; não é uma versão de publicação na Play Store.
+Novas versões da interface exigem gerar e instalar um novo APK assinado com a mesma chave. O APK gerado pelo fluxo abaixo usa a chave de depuração do Android e é para instalação pessoal; não é uma versão de publicação na Play Store.
 
 ## Compilar
 

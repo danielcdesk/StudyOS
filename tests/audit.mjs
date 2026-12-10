@@ -28,7 +28,10 @@ const context=vm.createContext({
 
 const core=read('app.js').split("document.addEventListener('visibilitychange'")[0];
 vm.runInContext(core,context,{filename:'app.js'});
-const data=JSON.parse(fs.readFileSync(path.join(root,'data','studyos.json'),'utf8'));
+// data/studyos.json holds personal data and is gitignored; fall back to the committed fixture.
+const personalData=path.join(root,'data','studyos.json');
+const dataFile=fs.existsSync(personalData)?personalData:path.join(root,'tests','fixtures','sample-data.json');
+const data=JSON.parse(fs.readFileSync(dataFile,'utf8'));
 vm.runInContext(`db=normalizeClientState(${JSON.stringify(data)})`,context);
 
 for(const name of ['exam-subjects.js','questions-ux.js','questions-gran-theme.js','question-sections.js','modern-dialogs.js','essays.js','study-now.js']){
@@ -171,9 +174,16 @@ for(const [name,expression] of Object.entries({dashboard:'dashboard()',questions
 
 const hostile='\"><img src=x onerror=alert(1)>';
 vm.runInContext(`db=normalizeClientState({settings:{userName:${JSON.stringify(hostile)},exam:${JSON.stringify(hostile)},examTypes:[${JSON.stringify(hostile)}]},knowledgeAreas:[{id:'a',name:${JSON.stringify(hostile)}}],subjects:[{id:'s',areaId:'a',name:${JSON.stringify(hostile)},color:'red;position:fixed',topics:[${JSON.stringify(hostile)}]}],questionSessions:[{subject:'s',topic:${JSON.stringify(hostile)},date:'2026-01-01',total:1,correct:0}],lessons:[],exams:[{name:${JSON.stringify(hostile)},type:${JSON.stringify(hostile)},date:'2026-01-01',total:1,correct:0,scores:{s:1}}],essays:[{theme:${JSON.stringify(hostile)},axis:${JSON.stringify(hostile)},competencies:[0,0,0,0,0]}],studySessions:[]})`,context);
-const hostileHtml=[evaluate('dashboard()'),evaluate('renderStudyNow()'),evaluate('questions()'),evaluate("genericForm('exams')"),evaluate('renderEssaysPage()'),evaluate('settings()')].join('');
+const hostileHtml=[evaluate('dashboard()'),evaluate('renderStudyNow()'),evaluate('questions()'),evaluate("genericForm('exams')"),evaluate("genericForm('lessons')"),evaluate('guide()'),evaluate('renderEssaysPage()'),...['general','taxonomy','data','achievements'].map(tab=>evaluate(`settingsTab='${tab}';settings()`))].join('');
 const unsafe=hostileHtml.match(/.{0,100}(?:<script|<img[^>]+onerror\s*=|style="[^"]*position\s*:\s*fixed).{0,100}/i)?.[0];
 assert.ok(!unsafe,`conteúdo informado pelo usuário não foi escapado: ${unsafe||''}`);
+// The smart select copies option text back into innerHTML; it must stay escaped.
+assert.match(read('interactive-charts.js'),/trigger\.innerHTML=`<span>\$\{escapeHtml\(option\?\.textContent/,'rótulo do seletor inteligente não é escapado');
+// window.prompt/confirm/alert are unavailable or blocking in the desktop app; use modern-dialogs.js instead.
+for(const name of fs.readdirSync(path.join(root,'public')).filter(file=>file.endsWith('.js'))){
+ const native=read(name).match(/(?<![\w.$])(?:window\.)?(?:prompt|alert)\(/);
+ assert.ok(!native,`${name} usa diálogo nativo do navegador (${native?.[0]}); use studyDialog/studyConfirm`);
+}
 
 vm.runInContext(`db=normalizeClientState({settings:{cutoff:70},knowledgeAreas:[{id:'a',name:'A'}],subjects:[{id:'s',areaId:'a',name:'S',topics:['T']}],questionSessions:[{subject:'s',topic:'T',total:1,correct:0,difficulty:'medio'},{subject:'s',topic:'T',total:100,correct:100,difficulty:'medio'}],lessons:[],exams:[],essays:[],studySessions:[]})`,context);
 assert.equal(evaluate('getStats().real'),99,'domínio real global não está ponderado');

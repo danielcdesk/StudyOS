@@ -1,5 +1,21 @@
 # Releases do StudyOS
 
+## v1.1.0 — App independente e offline
+
+### Mudanças
+
+- 🔌 Windows e Android não dependem mais do endereço `chatgpt.site`: a interface vai embutida no app e funciona sem internet.
+- 💾 Windows: dados em `%APPDATA%\StudyOS\studyos-data.json`, com gravação atômica, cópia `.bak`, backups diários (14 dias) e recuperação automática se o arquivo for corrompido.
+- 🛡️ Content-Security-Policy, instância única do app e links externos abertos no navegador padrão.
+- 🧰 Instalador com escolha de pasta e atalhos na Área de Trabalho e no Menu Iniciar; desinstalar preserva os dados.
+
+### Correções
+
+- Seletores com nomes de matérias, assuntos ou provas contendo HTML podiam executar código (XSS no seletor inteligente).
+- Botões de estrutura de matérias e tipos de prova ainda chamavam `prompt()` nativo antes do diálogo moderno (no app desktop, `prompt()` não funciona).
+- Falhas ao salvar eram ignoradas em silêncio; agora o app avisa e sugere exportar um backup.
+- A auditoria automática quebrava em clones novos por depender de `data/studyos.json` (dados pessoais fora do Git).
+
 ## v1.0.0 — Public beta
 
 Versão de teste pública do StudyOS, publicada com apoio de inteligência artificial (IA), revisão humana e testes locais.

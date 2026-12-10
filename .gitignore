@@ -26,3 +26,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .openai/
+
+# UI copiada para dentro do app desktop no build.
+Windows/web/
