@@ -21,7 +21,7 @@
     const raw=firstValue(subject,['assuntos','tópicos','topicos','topics','conteúdos','conteudos','contents','itens','items']);
     const values=Array.isArray(raw)?raw:isObject(raw)?Object.keys(raw):typeof raw==='string'?[raw]:[];
     const seen=new Set(),topics=[];
-    for(const value of values){const name=typeof value==='string'?cleanText(value,180):itemName(value)||cleanText(value,180),key=identity(name);if(name&&key&&!seen.has(key)){seen.add(key);topics.push(name)}}
+    for(const value of values){const name=typeof value==='string'?cleanText(value,180):itemName(value)||(isObject(value)?'':cleanText(value,180)),key=identity(name);if(name&&key&&!seen.has(key)){seen.add(key);topics.push(name)}}
     return topics;
   }
 

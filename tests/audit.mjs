@@ -119,6 +119,7 @@ const canonicalImport=evaluate(`window.studyosTaxonomyImport.parse({categorias:[
 assert.equal(canonicalImport.stats.areas,1,'importador não reconheceu categorias');
 assert.equal(canonicalImport.stats.subjects,1,'importador não reconheceu matérias');
 assert.equal(canonicalImport.stats.topics,2,'importador não reconheceu assuntos');
+assert.equal(evaluate(`window.studyosTaxonomyImport.parse({materias:[{nome:'Direito',assuntos:[{peso:2},'Contratos']}]})`).categories[0].subjects[0].topics.join(),'Contratos','assunto sem nome virou texto inválido');
 const coloredImport=evaluate(`window.studyosTaxonomyImport.parse({categorias:[{nome:'Básicos',materias:[{nome:'Português',cor:'#123456',assuntos:[]}]}]})`);
 assert.equal(coloredImport.categories[0].subjects[0].color,'#123456','campo opcional cor não foi reconhecido');
 const flatImport=evaluate(`window.studyosTaxonomyImport.parse({materias:[{categoria:'Específicos',nome:'Direito',topicos:['Constituição']} ]})`);

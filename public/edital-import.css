@@ -9,8 +9,8 @@
 .edital-drop small,.edital-reading small,.edital-file small,.edital-check small{color:var(--product-text-soft);font-size:12px;line-height:1.5}
 .edital-message{margin:12px 0 0;padding:10px 12px;border-radius:7px;background:color-mix(in srgb,var(--product-warning) 12%,var(--product-surface));color:var(--product-text);font-size:13px;line-height:1.5}
 .edital-message[hidden],.edital-field[hidden]{display:none}
-.edital-paste,.taxonomy-json{margin-top:14px;font-size:13px}
-.taxonomy-json{margin:0 0 22px}
+.edital-paste{margin-top:14px;font-size:13px}
+.taxonomy-json{margin:0 0 22px;font-size:13px}
 .taxonomy-json>.taxonomy-import-card{margin-top:12px}
 .edital-paste>summary,.taxonomy-json>summary{width:max-content;max-width:100%;color:var(--product-text-soft);cursor:pointer}
 .edital-paste>summary:hover,.taxonomy-json>summary:hover{color:var(--product-text)}

@@ -93,7 +93,7 @@
       <div class="edital-review">${state.review.map((category,categoryIndex)=>`<section><h4>${escapeHtml(category.name)}</h4>${category.subjects.map((subject,index)=>subjectView(subject,categoryIndex,index)).join('')}</section>`).join('')}</div>
       <div class="edital-finish"><div class="edital-field"><label for="editalExam">Importar para a prova</label><select id="editalExam" data-smart-select="off"><option value="${NEW_EXAM}" ${state.exam===NEW_EXAM?'selected':''}>Criar uma prova nova</option>${exams.map(name=>`<option value="${escapeHtml(name)}" ${name===state.exam?'selected':''}>${escapeHtml(name)}</option>`).join('')}</select></div><div class="edital-field" id="editalNewExamField" ${state.exam===NEW_EXAM?'':'hidden'}><label for="editalNewExam">Nome da prova nova</label><input id="editalNewExam" maxlength="120" placeholder="Ex.: TRT 15 2026" value="${escapeHtml(state.newExam)}"></div></div>
       <p class="edital-message" id="editalFinishMessage" role="alert" hidden></p>
-      <div class="edital-actions"><span id="editalTotals">${summaryText()}</span><button type="button" class="secondary" id="editalDownload">Baixar JSON</button><button type="button" class="primary" id="editalImport" ${count.subjects?'':'disabled'}>Importar matérias</button></div>`;
+      <div class="edital-actions"><span id="editalTotals">${summaryText()}</span><button type="button" class="secondary" id="editalDownload" ${count.subjects?'':'disabled'}>Baixar JSON</button><button type="button" class="primary" id="editalImport" ${count.subjects?'':'disabled'}>Importar matérias</button></div>`;
   }
 
   function card(){
@@ -104,7 +104,7 @@
   settings=function(){return baseEditalSettings().replace('<details class="taxonomy-json">',()=>`${card()}<details class="taxonomy-json">`)};
 
   function refresh(){const current=$('#editalCard');if(!current)return;current.outerHTML=card();bindCard()}
-  function updateTotals(){const label=$('#editalTotals'),button=$('#editalImport');if(label)label.textContent=summaryText();if(button)button.disabled=!totals().subjects}
+  function updateTotals(){const label=$('#editalTotals'),button=$('#editalImport');if(label)label.textContent=summaryText();if(button)button.disabled=!totals().subjects;const file=$('#editalDownload');if(file)file.disabled=!totals().subjects}
   function subjectFor(key){const [category,index]=key.split('-').map(Number);return state.review[category].subjects[index]}
 
   async function importReview(){
@@ -114,11 +114,11 @@
       const name=state.newExam.replace(/\s+/g,' ').trim();if(!name){warn('Dê um nome para a prova nova.');$('#editalNewExam')?.focus();return}
       exam=examTypes().find(item=>item.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))||name;
     }
-    const button=$('#editalImport');if(button)button.disabled=true;
+    const button=$('#editalImport'),before=state;if(button)button.disabled=true;
     try{
-      const draft=window.studyosTaxonomyImport.parse(payload()),before=state;state=blank();
+      const draft=window.studyosTaxonomyImport.parse(payload());state=blank();
       if(!await window.studyosTaxonomyImport.apply(draft,exam)){state=before;if(button)button.disabled=false}
-    }catch(error){warn(error.message||'Não foi possível importar.');if(button)button.disabled=false}
+    }catch(error){state=before;refresh();const alertBox=$('#editalFinishMessage');if(alertBox){alertBox.hidden=false;alertBox.textContent=error.message||'Não foi possível importar.'}}
   }
 
   function download(){

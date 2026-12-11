@@ -166,6 +166,21 @@ test('texto sem matérias não inventa resultado',()=>{
   assert.equal(analyze('').stats.subjects,0);
 });
 
+test('aceita quebras de linha de qualquer sistema',()=>{
+  const text=['CONTEÚDO PROGRAMÁTICO','DIREITO CIVIL: Contratos.','MATEMÁTICA: Juros.'];
+  for(const code of [[13],[10],[13,10]])assert.deepEqual(names(analyze(text.join(String.fromCharCode(...code))),null),['Direito Civil','Matemática']);
+});
+
+test('rodapé do Diário Oficial sai, assunto parecido fica',()=>{
+  const result=analyze(`CONTEÚDO PROGRAMÁTICO
+SEGURANÇA DA INFORMAÇÃO: Criptografia. Certificação digital e
+Infraestrutura de Chaves Públicas (ICP-Brasil).
+Este documento pode ser verificado no endereço eletrônico
+Documento assinado digitalmente conforme MP
+Backup.`);
+  assert.deepEqual(subjectsOf(result,null)[0].topics,['Criptografia','Certificação digital e Infraestrutura de Chaves Públicas (ICP-Brasil)','Backup']);
+});
+
 test('respeita o limite de 180 caracteres por assunto',()=>{
   const result=analyze(`CONTEÚDO PROGRAMÁTICO\nDIREITO CIVIL: ${'Responsabilidade civil do Estado '.repeat(12)}. Contratos.`);
   assert.ok(subjectsOf(result,null)[0].topics.every(topic=>topic.length<=180));

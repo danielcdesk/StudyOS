@@ -44,7 +44,7 @@
   }
 
   function toLines(input){
-    const raw=typeof input==='string'?input.split(/\r?\n/).map(text=>({text})):(input||[]);
+    const raw=typeof input==='string'?input.split(/\r\n?|\n/).map(text=>({text})):(input||[]);
     return raw.map(line=>({...line,text:squeeze(repairText(line.text))})).filter(line=>line.text);
   }
 
@@ -55,7 +55,7 @@
     pages.forEach(indexes=>{const edge=new Set([...indexes.slice(0,3),...indexes.slice(-3)].map(index=>norm(lines[index].text).replace(/\d+/g,'#')));edge.forEach(key=>repeated.set(key,(repeated.get(key)||0)+1))});
     const limit=Math.max(4,pages.size*.4),drop=new Set();
     pages.forEach(indexes=>[...indexes.slice(0,3),...indexes.slice(-3)].forEach(index=>{const key=norm(lines[index].text).replace(/\d+/g,'#');if(key&&repeated.get(key)>=limit)drop.add(index)}));
-    return lines.filter((line,index)=>!drop.has(index)&&/[A-Za-zÀ-ÿ0-9]/.test(line.text)&&!/pelo c[óo]digo \d{10,}|documento assinado digitalmente|infraestrutura de chaves p[úu]blicas|verificado no endere[çc]o eletr[ôo]nico/i.test(line.text)&&!(/^bloco\s+(?:[ivx]+|\d{1,2})(?:\s*[:–—-].*)?$/i.test(line.text)&&isUpper(line.text)&&line.text.length<90)&&!/^(?:p[áa]g(?:ina)?\.?\s*)?\d{1,4}(?:\s*(?:de|\/)\s*\d{1,4})?$/i.test(line.text));
+    return lines.filter((line,index)=>!drop.has(index)&&/[A-Za-zÀ-ÿ0-9]/.test(line.text)&&!/pelo c[óo]digo \d{10,}|documento assinado digitalmente|institui a infraestrutura de chaves p[úu]blicas|verificado no endere[çc]o eletr[ôo]nico/i.test(line.text)&&!(/^bloco\s+(?:[ivx]+|\d{1,2})(?:\s*[:–—-].*)?$/i.test(line.text)&&isUpper(line.text)&&line.text.length<90)&&!/^(?:p[áa]g(?:ina)?\.?\s*)?\d{1,4}(?:\s*(?:de|\/)\s*\d{1,4})?$/i.test(line.text));
   }
 
   const headingEnd=line=>/^anexo\s+(?:[ivxlc]+|\d+)\b/i.test(line)&&line.length<140&&!SECTION.test(line)&&(isUpper(line.split(/[-–—:]/)[0])||/^Anexo\s+[IVXLC]+$/.test(line));
