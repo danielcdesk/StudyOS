@@ -1,6 +1,25 @@
-# Importação de matérias por JSON
+# Importação de matérias
 
-Em **Configurações → Estrutura de matérias**, o StudyOS aceita o arquivo gerado por um analisador de edital. O formato recomendado para integração é:
+## Pelo PDF do edital
+
+Em **Configurações → Estrutura de matérias → Importar do edital**:
+
+1. Escolha o PDF do edital de abertura ou arraste o arquivo. A leitura acontece no aparelho, sem internet.
+2. Se o edital tiver mais de um cargo, escolha o seu. O StudyOS junta as matérias comuns com as específicas dele e respeita avisos como "exceto para o cargo 3".
+3. Confira a lista. Dá para desmarcar matérias, trocar nomes e editar os assuntos, um por linha. **Incluir subtópicos** alterna entre a lista completa e uma versão curta.
+4. Escolha a prova de destino, ou crie uma nova, e importe. **Baixar JSON** salva a mesma lista em arquivo.
+
+A leitura usa regras escritas para os formatos mais comuns, não inteligência artificial. Foi conferida com nove editais reais, de Cebraspe, FGV, FCC, Vunesp, Cesgranrio e Idecan. Outras bancas podem usar títulos diferentes, por isso a revisão faz parte do processo.
+
+Limites conhecidos:
+
+- PDF escaneado (imagem, sem texto) não é lido. Use a versão original do site da banca ou cole o trecho em **Colar o texto em vez de enviar o PDF**.
+- Conteúdo programático publicado em um anexo separado precisa ser enviado no lugar do edital.
+- Assuntos com mais de 180 caracteres são encurtados com reticências.
+
+## Por arquivo JSON
+
+Em **Configurações → Estrutura de matérias → Importar JSON**, o StudyOS aceita o arquivo gerado por outro analisador de edital. O formato recomendado para integração é:
 
 ```json
 {

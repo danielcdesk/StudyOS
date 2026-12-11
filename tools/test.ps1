@@ -9,6 +9,8 @@ Get-ChildItem public -Filter *.js | ForEach-Object {
 python -m py_compile server.py
 node tests/audit.mjs
 if ($LASTEXITCODE) { throw 'Auditoria da interface falhou.' }
+node --test tests/edital.test.mjs
+if ($LASTEXITCODE) { throw 'Testes do extrator de edital falharam.' }
 
 Push-Location Windows
 try {

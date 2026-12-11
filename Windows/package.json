@@ -1,7 +1,7 @@
 {
   "name": "studyos-windows",
   "productName": "StudyOS",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "StudyOS — aplicativo de estudos para Windows, 100% offline e com dados locais.",
   "author": "Daniel Cirilo de Souza",

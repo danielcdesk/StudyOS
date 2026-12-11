@@ -44,6 +44,8 @@ for(const name of ['achievements.js','dashboard-insights.js','semantic-theme.js'
 vm.runInContext(read('academic-workspaces.js'),context,{filename:'academic-workspaces.js'});
 vm.runInContext(read('question-bank.js'),context,{filename:'question-bank.js'});
 vm.runInContext(read('taxonomy-import.js'),context,{filename:'taxonomy-import.js'});
+vm.runInContext(read('edital-parser.js'),context,{filename:'edital-parser.js'});
+vm.runInContext(read('edital-import.js'),context,{filename:'edital-import.js'});
 vm.runInContext(read('taxonomy-organizer.js'),context,{filename:'taxonomy-organizer.js'});
 vm.runInContext(read('taxonomy-exam-links.js'),context,{filename:'taxonomy-exam-links.js'});
 
@@ -86,6 +88,8 @@ assert.ok(pages.errors.includes('qb-error-layout'),'Caderno de erros reformulado
 assert.ok(pages.subjects.includes('qb-subject-groups'),'mapa de disciplinas reformulado ausente');
 const taxonomySettings=evaluate("settingsTab='taxonomy';settings()");
 assert.ok(taxonomySettings.includes('taxonomy-import-card'),'importador JSON de matérias ausente');
+assert.ok(taxonomySettings.includes('id="editalFile"'),'importação do edital em PDF ausente');
+for(const file of ['pdf.min.js','pdf.worker.min.js','LICENSE'])assert.ok(fs.existsSync(path.join(root,'public','vendor','pdfjs',file)),`leitor de PDF incompleto: ${file}`);
 assert.ok(taxonomySettings.includes('Importação por prova'),'regra de destino da importação ausente');
 assert.ok(taxonomySettings.includes('id="taxonomyImportExam"'),'seletor da prova de destino ausente');
 assert.ok(!taxonomySettings.includes('id="taxonomyImportMode"'),'opção antiga de mesclagem ainda aparece');
@@ -115,6 +119,7 @@ const canonicalImport=evaluate(`window.studyosTaxonomyImport.parse({categorias:[
 assert.equal(canonicalImport.stats.areas,1,'importador não reconheceu categorias');
 assert.equal(canonicalImport.stats.subjects,1,'importador não reconheceu matérias');
 assert.equal(canonicalImport.stats.topics,2,'importador não reconheceu assuntos');
+assert.equal(evaluate(`window.studyosTaxonomyImport.parse({materias:[{nome:'Direito',assuntos:[{peso:2},'Contratos']}]})`).categories[0].subjects[0].topics.join(),'Contratos','assunto sem nome virou texto inválido');
 const coloredImport=evaluate(`window.studyosTaxonomyImport.parse({categorias:[{nome:'Básicos',materias:[{nome:'Português',cor:'#123456',assuntos:[]}]}]})`);
 assert.equal(coloredImport.categories[0].subjects[0].color,'#123456','campo opcional cor não foi reconhecido');
 const flatImport=evaluate(`window.studyosTaxonomyImport.parse({materias:[{categoria:'Específicos',nome:'Direito',topicos:['Constituição']} ]})`);

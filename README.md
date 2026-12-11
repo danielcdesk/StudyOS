@@ -14,7 +14,7 @@ Funciona offline, no Windows e no Android. Os dados ficam no seu computador, sem
 - **Redações** no modelo do ENEM, com nota por competência (C1 a C5) e indicação da competência mais fraca.
 - **Pomodoro** ligado à matéria e ao assunto estudados; o tempo é registrado sozinho ao fim de cada ciclo.
 - **Guia da semana** que escolhe o que estudar primeiro com base em domínio real, quantidade de questões e tempo desde a última prática.
-- **Estrutura de matérias** própria, com vários tipos de prova (ENEM, FUVEST, um concurso específico). Dá para importar a lista de matérias de um edital por JSON ([formato](docs/importacao-de-materias.md)).
+- **Estrutura de matérias** própria, com vários tipos de prova (ENEM, FUVEST, um concurso específico). O StudyOS lê o PDF do edital, separa as matérias e os assuntos do seu cargo e você revisa antes de salvar ([como funciona](docs/importacao-de-materias.md)).
 - Tema claro e escuro, seis paletas de cores e exportação/importação de backup em JSON.
 
 ## Telas
